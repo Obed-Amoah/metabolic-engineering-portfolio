@@ -1,2 +1,1 @@
-# metabolic-engineering-portfolio
-Computational and bioprocess portfolio — microbial strain engineering, fermentation data analysis, and metabolic modeling.
+Notebook 01: fermentation titer analysis comparing engineered vs wild-type C. glutamicum over a 48 h time-course.
