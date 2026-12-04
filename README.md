@@ -1,6 +1,6 @@
 # Metabolic Engineering Portfolio
 
-Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, computational enzyme engineering, and kinetic modeling. Bridges wet-lab metabolic engineering with in-silico methods.
+Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, computational enzyme engineering, kinetic modeling, and genome-scale model building & QC. Bridges wet-lab metabolic engineering with in-silico methods.
 
 **Author:** Obed Jackson Amoah, PhD (Biotechnology & Biochemistry) — microbial strain engineering, fermentation, and in-silico pathway design.
 
@@ -25,9 +25,10 @@ Computational strain-design and bioprocess-analysis work in Python, applied to *
 | **15_strain_design_maysin** | Manuscript-grade in-silico maysin design — literature-corrected UDP-rhamnose route, FSEOF + capacity scan (galU/pgm carry 2× load), CGXII-medium levers, dynamic fermentation, yield analysis. |
 | **16_enzyme_structure** | Computational enzyme engineering — glycosyltransferase active-site mapping, ESMFold structure prediction & superposition, and O/C/N glycosylation-type verification of a bacterial C-glycosyltransferase (YdhE) against the VvGT1 (PDB 2C9Z) crystal structure. Biopython · py3Dmol · ESMFold. |
 | **17_kinetic_modeling** | Kinetic (ODE / Michaelis-Menten) modeling of glycoside biosynthesis in Tellurium — enzyme saturation, the UDP-glucose (galU) supply bottleneck, metabolic control analysis (engineer the limiting step), and a two-branch maysin competition that reproduces the genome-scale "galU 2× load" from reaction rates. Tellurium · libRoadRunner. |
+| **18_model_building_qc** | Genome-scale model building & quality control — a memote QC report on iCGB21FR (146 tests scored across consistency / annotation / SBO), interpretation of the binary stoichiometric-consistency test, and a hand-built, mass-balanced, SBO-annotated mini-model exported to SBML. memote · COBRApy. |
 
 ## Methods & tools
-Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) · genome-scale metabolic modeling.
+Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) **memote** (model quality control) · genome-scale metabolic modeling.
 
 ## Models & data
 - Genome-scale model: **iCGB21FR**, *C. glutamicum* ATCC 13032, from BioModels (ID `MODEL2102050001`), downloaded within the notebook.
