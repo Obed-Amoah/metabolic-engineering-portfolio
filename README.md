@@ -1,6 +1,6 @@
 # Metabolic Engineering Portfolio
 
-Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, and computational enzyme engineering. Bridges wet-lab metabolic engineering with in-silico methods.
+Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, computational enzyme engineering, and kinetic modeling. Bridges wet-lab metabolic engineering with in-silico methods.
 
 **Author:** Obed Jackson Amoah, PhD (Biotechnology & Biochemistry) — microbial strain engineering, fermentation, and in-silico pathway design.
 
@@ -24,9 +24,10 @@ Computational strain-design and bioprocess-analysis work in Python, applied to *
 | **14_strain_design_apigenin_glucoside** | In-silico strain design for apigenin-glucoside production — FSEOF target ranking, galU as the UDP-glucose bottleneck, production-envelope analysis. |
 | **15_strain_design_maysin** | Manuscript-grade in-silico maysin design — literature-corrected UDP-rhamnose route, FSEOF + capacity scan (galU/pgm carry 2× load), CGXII-medium levers, dynamic fermentation, yield analysis. |
 | **16_enzyme_structure** | Computational enzyme engineering — glycosyltransferase active-site mapping, ESMFold structure prediction & superposition, and O/C/N glycosylation-type verification of a bacterial C-glycosyltransferase (YdhE) against the VvGT1 (PDB 2C9Z) crystal structure. Biopython · py3Dmol · ESMFold. |
+| **17_kinetic_modeling** | Kinetic (ODE / Michaelis-Menten) modeling of glycoside biosynthesis in Tellurium — enzyme saturation, the UDP-glucose (galU) supply bottleneck, metabolic control analysis (engineer the limiting step), and a two-branch maysin competition that reproduces the genome-scale "galU 2× load" from reaction rates. Tellurium · libRoadRunner. |
 
 ## Methods & tools
-Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · genome-scale metabolic modeling.
+Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) · genome-scale metabolic modeling.
 
 ## Models & data
 - Genome-scale model: **iCGB21FR**, *C. glutamicum* ATCC 13032, from BioModels (ID `MODEL2102050001`), downloaded within the notebook.
@@ -34,4 +35,4 @@ Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenoty
 - Fermentation / omics datasets here are **simulated** to demonstrate the analysis workflows — they are not experimental results.
 
 ## Note
-FBA / FVA results reflect stoichiometric / mass-balance predictions, not enzyme kinetics or absolute titers. ML and omics notebooks use synthetic data to illustrate method and interpretation. In-silico enzyme predictions require experimental validation (e.g. product NMR for glycosylation type).
+FBA / FVA results reflect stoichiometric / mass-balance predictions, not enzyme kinetics or absolute titers. Kinetic models use representative parameters to illustrate mechanism and control, not values fitted to measured constants. ML and omics notebooks use synthetic data to illustrate method and interpretation. In-silico enzyme predictions require experimental validation (e.g. product NMR for glycosylation type).
