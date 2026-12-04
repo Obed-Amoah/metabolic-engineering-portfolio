@@ -1,6 +1,6 @@
 # Metabolic Engineering Portfolio
 
-Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — bridging wet-lab metabolic engineering with genome-scale modeling, machine learning, and omics analysis.
+Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, and computational enzyme engineering. Bridges wet-lab metabolic engineering with in-silico methods.
 
 **Author:** Obed Jackson Amoah, PhD (Biotechnology & Biochemistry) — microbial strain engineering, fermentation, and in-silico pathway design.
 
@@ -11,22 +11,27 @@ Computational strain-design and bioprocess-analysis work in Python, applied to *
 | Notebook | What it does |
 |---|---|
 | **01_fermentation_analysis** | Load, clean, and plot a fermentation titer time-course (pandas, matplotlib). |
-| **02_fermentation_metrics** | Compute core bioprocess metrics — specific growth rate (μ), product yield (Yp/s), volumetric productivity — comparing engineered vs wild-type. |
+| **02_fermentation_metrics** | Core bioprocess metrics — specific growth rate (μ), product yield (Yp/s), volumetric productivity — engineered vs wild-type. |
 | **03_FBA** | Flux Balance Analysis and in-silico gene knockouts on a core model; essential vs dispensable reaction analysis. |
-| **04_cglutamicum_modeling_YdhE_design** | Genome-scale analysis of *C. glutamicum* (iCGB21FR, 1,539 reactions): FBA, byproduct knockouts, L-glutamate production envelope, growth-coupling, and in-silico design of a heterologous **YdhE** glucosylation pathway with a UDP-glucose (galU/pgm) bottleneck analysis. |
-| **05_dynamic_fermentation** | Dynamic FBA — a simulated batch-fermentation time-course (biomass + glucose) predicted from the genome-scale model. |
+| **04_cglutamicum_model** | Genome-scale model of *C. glutamicum* (iCGB21FR, 1,539 reactions) — loading, FBA, growth and byproduct secretion, L-glutamate production envelope. |
+| **04_cglutamicum_modeling_YdhE_design** | In-silico design of a heterologous **YdhE** glucosylation pathway on the genome-scale model — UDP-glucose (galU/pgm) bottleneck analysis and growth-coupling. |
 | **06_titer_ml_predictor** | Machine-learning titer prediction (Random Forest) from process variables, with feature-importance ranking. |
-| **07_rnaseq_differential_expression** | RNA-seq differential-expression analysis (fold-change, FDR correction) with a volcano plot. |
-| **08_automated_knockout_search** | Automated combinatorial knockout search ("mini-OptKnock") built on COBRApy — demonstrates epistasis (greedy search fails), exhaustive pair/triple search, a biology-driven negative result for glutamate coupling, and a successful growth-coupled succinate design (ΔMDH ΔICL → +55% forced succinate at ~99% of wild-type growth). |
-| **09_oxygen_overflow** | Oxygen sweep mapping the respiro-fermentative transition of *C. glutamicum* — growth and byproduct (succinate/lactate/acetate) secretion vs dissolved-oxygen capacity, producing a dissolved-oxygen control map for product selection. |
+| **09_oxygen_overflow** | Oxygen sweep mapping the respiro-fermentative transition — growth and byproduct (succinate/lactate/acetate) secretion vs dissolved-oxygen capacity. |
+| **10_gene_essentiality** | Genome-wide single-gene deletion analysis — essential vs dispensable genes for growth on the iCGB21FR model. |
+| **11_phenotype_phase_plane** | Phenotype phase-plane analysis — growth and product formation mapped across paired substrate / oxygen uptake constraints. |
+| **12_flux_variability** | Flux Variability Analysis (FVA) — the feasible flux range of each reaction at optimal growth; rigid vs flexible pathways. |
+| **13_omics_integration** | Integrating transcriptomic data into the genome-scale model (E-Flux-style constraints) for condition-specific flux predictions. |
+| **14_strain_design_apigenin_glucoside** | In-silico strain design for apigenin-glucoside production — FSEOF target ranking, galU as the UDP-glucose bottleneck, production-envelope analysis. |
+| **15_strain_design_maysin** | Manuscript-grade in-silico maysin design — literature-corrected UDP-rhamnose route, FSEOF + capacity scan (galU/pgm carry 2× load), CGXII-medium levers, dynamic fermentation, yield analysis. |
+| **16_enzyme_structure** | Computational enzyme engineering — glycosyltransferase active-site mapping, ESMFold structure prediction & superposition, and O/C/N glycosylation-type verification of a bacterial C-glycosyltransferase (YdhE) against the VvGT1 (PDB 2C9Z) crystal structure. Biopython · py3Dmol · ESMFold. |
 
-##Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, automated knockout-based strain design, machine learning, omics analysis, and bioprocess/aeration optimization.
-Methods & tools
-Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, production envelopes, model editing) · **scikit-learn** (Random Forest) · **scipy / statsmodels** (statistics, FDR) · genome-scale metabolic modeling.
+## Methods & tools
+Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · genome-scale metabolic modeling.
 
 ## Models & data
 - Genome-scale model: **iCGB21FR**, *C. glutamicum* ATCC 13032, from BioModels (ID `MODEL2102050001`), downloaded within the notebook.
-- All datasets here are **simulated** to demonstrate the analysis workflows — they are not experimental results.
+- Protein structures: VvGT1 crystal (PDB **2C9Z**); YdhE structure predicted with **ESMFold**.
+- Fermentation / omics datasets here are **simulated** to demonstrate the analysis workflows — they are not experimental results.
 
 ## Note
-FBA results reflect stoichiometric / mass-balance predictions, not enzyme kinetics or absolute titers. ML and omics notebooks use synthetic data to illustrate method and interpretation.
+FBA / FVA results reflect stoichiometric / mass-balance predictions, not enzyme kinetics or absolute titers. ML and omics notebooks use synthetic data to illustrate method and interpretation. In-silico enzyme predictions require experimental validation (e.g. product NMR for glycosylation type).
