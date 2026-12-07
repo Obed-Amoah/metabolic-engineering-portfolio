@@ -1,6 +1,6 @@
 # Metabolic Engineering Portfolio
 
-Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, computational enzyme engineering, kinetic modeling, and genome-scale model building & QC, and design of experiments. Bridges wet-lab metabolic engineering with in-silico methods.
+Computational strain-design and bioprocess-analysis work in Python, applied to *Corynebacterium glutamicum* — spanning genome-scale modeling, constraint-based analysis, strain design, machine learning, omics integration, computational enzyme engineering, kinetic modeling, and genome-scale model building & QC, and design of experiments and bioinformatics for cloning. Bridges wet-lab metabolic engineering with in-silico methods.
 
 **Author:** Obed Jackson Amoah, PhD (Biotechnology & Biochemistry) — microbial strain engineering, fermentation, and in-silico pathway design.
 
@@ -27,9 +27,10 @@ Computational strain-design and bioprocess-analysis work in Python, applied to *
 | **17_kinetic_modeling** | Kinetic (ODE / Michaelis-Menten) modeling of glycoside biosynthesis in Tellurium — enzyme saturation, the UDP-glucose (galU) supply bottleneck, metabolic control analysis (engineer the limiting step), and a two-branch maysin competition that reproduces the genome-scale "galU 2× load" from reaction rates. Tellurium · libRoadRunner. |
 | **18_model_building_qc** | Genome-scale model building & quality control — a memote QC report on iCGB21FR (146 tests scored across consistency / annotation / SBO), interpretation of the binary stoichiometric-consistency test, and a hand-built, mass-balanced, SBO-annotated mini-model exported to SBML. memote · COBRApy. |
 | **19_doe_rsm** | Design of Experiments & Response Surface Methodology for process optimization — the one-factor-at-a-time trap, a 2² factorial design with interaction and curvature detection, and a Central Composite Design fitted to a quadratic response surface to locate the optimum. pyDOE3 · statsmodels. |
-## Methods & tools
-Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) **memote** (model quality control) · genome-scale metabolic modeling, **pyDOE3 / statsmodels** (design of experiments, response-surface modeling) · genome-scale metabolic modeling.
+| **20_bioinformatics_toolkit** | Bioinformatics toolkit for cloning — codon optimization for *C. glutamicum*, Codon Adaptation Index (CAI) scoring, restriction-site scanning, and gene "domestication" (removing internal restriction sites by synonymous codon swaps while preserving the protein). Biopython · python_codon_tables. |
 
+## Methods & tools
+Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) **memote** (model quality control) · genome-scale metabolic modeling, **pyDOE3 / statsmodels** (design of experiments, response-surface modeling) **Biopython** (sequence analysis, codon optimization) · genome-scale metabolic modeling. · genome-scale metabolic modeling. 
 ## Models & data
 - Genome-scale model: **iCGB21FR**, *C. glutamicum* ATCC 13032, from BioModels (ID `MODEL2102050001`), downloaded within the notebook.
 - Protein structures: VvGT1 crystal (PDB **2C9Z**); YdhE structure predicted with **ESMFold**.
