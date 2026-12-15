@@ -42,7 +42,21 @@ Computational strain-design and bioprocess-analysis work in Python, applied to *
 | **32_genome_mining_GTs** | Targeted genome mining — HMM domain search (pyhmmer + Pfam GT models) across the C. glutamicum proteome, finding 18 glycosyltransferases (all cell-envelope GT2/GT4) and zero small-molecule UGTs (GT1/UDPGT). Quantitatively confirms the clean-chassis rationale for transplanting heterologous GTs. pyhmmer · Pfam. |
 | **33_qsar_solubility** | AI for drug discovery (QSAR) — predicting aqueous solubility (logS) from molecular structure on the ESOL benchmark: RDKit descriptors + Morgan fingerprints → Random Forest (test R² 0.87, RMSE 0.78), with MolLogP recovered as the dominant driver. The core ADMET prediction pipeline. RDKit · scikit-learn. |
 | **34_molecular_generation** | Generative AI drug discovery — LSTM SMILES generator (PyTorch) + drug-likeness filter + AutoDock Vina 3-target profiling (AChE/COX-2/DPP-4) + MPO triage + retrosynthesis + NP-likeness biosynthesizability analysis, plus reward-biased generation steering the model into natural-product space (NP-likeness −0.2→+2.2) while exposing and fixing reward-hacking with a multi-objective reward. Full generate→dock→triage→steer pipeline fusing AI drug design with metabolic-engineering thinking. PyTorch · RDKit · Vina. |
+| **35_gnn_molecules** | Graph Neural Network for molecular property prediction — a message-passing GCN built from scratch in pure PyTorch (atom-graph featurization, normalized adjacency, mean-pool readout) predicting ESOL solubility and beating a structural-fingerprint Random Forest (R² 0.82 vs 0.71). The foundational graph-learning skill under modern molecular ML. PyTorch · RDKit. |
+**Goal:** build a message-passing GNN from scratch (pure PyTorch) that predicts aqueous solubility directly from the molecular graph, and benchmark it against a fingerprint + Random Forest baseline.
 
+## Workflow
+1. ESOL/Delaney dataset; featurize each molecule as a graph — atom feature matrix (X) + bond adjacency (A).
+2. GCN: normalized adjacency (Â = D^−½(A+I)D^−½), 3 message-passing layers, mean-pool readout, MLP head (pure PyTorch, no PyTorch Geometric).
+3. Train (standardized target); evaluate R²/RMSE on a held-out test set vs fingerprint + Random Forest on the same split.
+
+### Key findings
+- The GNN beats the structural-fingerprint RF baseline: **R² 0.824 vs 0.713, RMSE 0.93 vs 1.18** — learned graph features outperform a fixed fingerprint.
+- Nuance: nb-33's *descriptor*-based RF (MolLogP) scored ~0.87 — a hand-picked prior beats learning-from-scratch when you already know the governing descriptor (logP↔solubility). The GNN's advantage is generality: no chemistry knowledge injected.
+- Foundational skill: GNNs underpin modern molecular ML (GFlowNet/RxnFlow, co-folding, ADMET).
+
+**Tools**: PyTorch (hand-rolled GCN) · RDKit (graph featurization) · scikit-learn (RF baseline).
+*Small-data regime (~1.1k molecules); GNN advantage grows with dataset size and task complexity.*
 ## Methods & tools
 Python · pandas · NumPy · matplotlib · **COBRApy** (FBA, FVA, FSEOF, phenotype phase planes, gene essentiality, production envelopes, model editing) · **scikit-learn** (Random Forest) · **Biopython / py3Dmol** (structural bioinformatics) · **Tellurium** (kinetic / ODE modeling) **memote** (model quality control) · genome-scale metabolic modeling, **pyDOE3 / statsmodels** (design of experiments, response-surface modeling) **scikit-optimize** (Bayesian optimization) · **PyTorch / fair-esm** (protein language models) ·**scipy** (thermodynamic MDF optimization) .**scikit-bio** (microbiome diversity & ordination) · **Biopython** (sequence analysis, codon optimization) · genome-scale metabolic modeling. · genome-scale metabolic modeling. 
 ## Models & data
